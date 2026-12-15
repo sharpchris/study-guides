@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World History Midterm – Practice Quiz</title>
+<style>
+  :root{
+    --bg:#f6f3ec; --card:#fffdf8; --ink:#2b2622; --muted:#6f665d; --line:#e2dbcf;
+    --accent:#8a3b12; --accent-soft:#f3e3d6;
+    --good:#2e7d4f; --good-soft:#e3f3e8; --bad:#b3261e; --bad-soft:#fbe4e2;
+    --hint:#7a5b00; --hint-soft:#fff4cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",serif;}
+  header{background:var(--accent);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.35rem;letter-spacing:.3px}
+  header p{margin:2px 0 0;opacity:.85;font-size:.9rem;font-family:system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  h2{margin:0 0 12px;font-size:1.2rem}
+  .sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0 18px}
+  .sections label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff}
+  .sections label span.c{margin-left:auto;color:var(--muted);font-size:.85rem}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{font:600 1rem system-ui,sans-serif;border:0;border-radius:8px;padding:11px 18px;cursor:pointer}
+  .primary{background:var(--accent);color:#fff}
+  .primary:hover{filter:brightness(1.1)}
+  .secondary{background:var(--accent-soft);color:var(--accent)}
+  .link{background:none;color:var(--accent);padding:6px 8px;text-decoration:underline}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem;color:var(--muted)}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--accent);transition:width .3s}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font:600 .75rem system-ui,sans-serif;
+    text-transform:uppercase;letter-spacing:.6px;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+  .question{font-size:1.2rem;margin:0 0 16px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;color:var(--ink);
+    border:2px solid var(--line);font:400 1rem/1.4 system-ui,sans-serif;padding:12px 14px}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:.85}
+  .opt.right{border-color:var(--good);background:var(--good-soft)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:10px;font-family:system-ui,sans-serif;font-size:.97rem}
+  .fb b{display:block;margin-bottom:4px}
+  .fb.bad{background:var(--hint-soft);border-left:5px solid var(--hint)}
+  .fb.good{background:var(--good-soft);border-left:5px solid var(--good)}
+  .next{margin-top:16px;display:flex;justify-content:flex-end}
+  .score{font-size:2.6rem;font-weight:700;color:var(--accent);margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-family:system-ui,sans-serif;font-size:.93rem}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+  td.n{text-align:right;white-space:nowrap}
+  .missed li{margin-bottom:10px}
+  .missed .ans{color:var(--good);font-weight:600}
+  .hidden{display:none}
+  .small{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>World History Midterm — Practice Quiz</h1>
+  <p class="ui">Mesopotamia through the Reformation</p>
+</header>
+<main>
+
+  <!-- START -->
+  <section id="start" class="card ui">
+    <h2>Pick what to practice</h2>
+    <p class="small">Choose one unit to focus on, or leave them all checked for a full practice exam. Questions and answer choices are shuffled every time.</p>
+    <div class="row">
+      <button class="link" id="allBtn">Select all</button>
+      <button class="link" id="noneBtn">Clear all</button>
+    </div>
+    <div class="sections" id="sections"></div>
+    <div class="row">
+      <button class="primary" id="startBtn">Start quiz</button>
+      <span class="small" id="countNote"></span>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="topbar ui">
+      <span id="pos"></span>
+      <span id="live"></span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <span class="tag" id="sec"></span>
+    <p class="question" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <div class="next"><button class="primary hidden" id="nextBtn">Next question →</button></div>
+    <div class="row" style="margin-top:8px"><button class="link ui" id="quitBtn">End quiz &amp; see results</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card ui hidden">
+    <h2>Results</h2>
+    <div class="score" id="final"></div>
+    <p id="verdict"></p>
+    <p class="small">"First try" means he picked the right answer before seeing any hint.</p>
+    <table id="breakdown"></table>
+    <div id="missedWrap"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="retryMissed">Practice the ones I missed</button>
+      <button class="secondary" id="again">Back to start</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* Each question: s = section, q = question, a = correct answer,
+   w = wrong choices (string, or [text, note shown if picked]),
+   h = hint shown after a wrong pick, e = explanation shown after the right pick. */
+const QUESTIONS = [
+/* ---------------- MESOPOTAMIA & ANCIENT CIVILIZATIONS ---------------- */
+{s:"Mesopotamia",q:"In what region were the first city-based civilizations formed?",
+ a:"Mesopotamia",w:["Ancient Greece","Central America","Northern Europe"],
+ h:"Think of the 'land between the rivers' — the Tigris and Euphrates.",
+ e:"Mesopotamia (modern Iraq) had the first cities, like Ur and Uruk, around 3500 BC."},
+{s:"Mesopotamia",q:"Which civilization created the alphabet that many cultures in Europe and Asia later adopted?",
+ a:"The Phoenicians",w:["The Assyrians","The Egyptians","The Chinese"],
+ h:"These were sea traders from the eastern Mediterranean coast. They needed a simple way to keep records as they sailed.",
+ e:"The Phoenicians' simple alphabet spread through trade and became the basis for the Greek and Latin alphabets."},
+{s:"Mesopotamia",q:"In what system of government is the ruler treated as a god (or as chosen by the gods), so religion and government are joined?",
+ a:"Theocracy",w:["Direct democracy","Oligarchy","Republic"],
+ h:"The word comes from the Greek 'theos,' meaning god.",
+ e:"In a theocracy, religious authority and political power are the same thing."},
+{s:"Mesopotamia",q:"Which empire had a harsh military culture and conquered Mesopotamia using siege weapons, intimidation and brutal attacks?",
+ a:"The Assyrians",w:["The Phoenicians","The Sumerians","The Hebrews"],
+ h:"This empire was famous for iron weapons, battering rams, and terrifying its enemies into surrendering.",
+ e:"The Assyrians built their empire through military force and fear."},
+{s:"Mesopotamia",q:"Cuneiform was the writing system of which early civilization?",
+ a:"The Sumerians",w:["The Egyptians","The Greeks","The Aryans"],
+ h:"The earliest civilization in southern Mesopotamia wrote by pressing wedge-shaped marks into clay tablets.",
+ e:"The Sumerians invented cuneiform ('wedge-shaped') writing around 3200 BC."},
+{s:"Mesopotamia",q:"What is the name of a Sumerian temple?",
+ a:"Ziggurat",w:[["Pyramid","Pyramids were Egyptian tombs, not Sumerian temples."],"Acropolis","Colosseum"],
+ h:"It was a huge stepped tower made of mud brick, with a shrine on top. It starts with Z.",
+ e:"A ziggurat was a terraced temple tower at the center of each Sumerian city-state."},
+{s:"Mesopotamia",q:"What were the sacred texts of the Aryans who migrated into India called?",
+ a:"The Vedas",w:["The Torah","The Quran","The Analects"],
+ h:"These hymns and rituals were written in Sanskrit and became the basis for Hinduism.",
+ e:"The Vedas are the Aryans' collections of sacred hymns and are a source for early Indian history."},
+
+/* ---------------- CHINA ---------------- */
+{s:"China",q:"What great achievement protected China from attack but cost the lives of many workers who built it?",
+ a:"The Great Wall",w:["The Grand Canal","The Silk Road","The Forbidden City"],
+ h:"It's a defensive structure along China's northern border, built to keep out nomadic invaders.",
+ e:"Qin Shi Huangdi linked older walls into the Great Wall. Many forced laborers died building it."},
+{s:"China",q:"Where did Chinese civilization begin?",
+ a:"In the Huang He (Yellow River) valley",w:["On the Indus River","Along the Nile River","In the Himalaya Mountains"],
+ h:"It was named for the yellow silt (loess) the river carries.",
+ e:"Chinese civilization began on the Huang He (Yellow River). It later spread to the Yangtze."},
+{s:"China",q:"What was the Mandate of Heaven?",
+ a:"The belief that heaven gives a ruler the right to rule, and can take it away if he rules badly",
+ w:["A written constitution that limited the emperor's power","A law that let citizens elect their emperor",
+    ["A tax paid to Buddhist temples","It's about the right to rule, not about money or temples."]],
+ h:"It explained why a dynasty could lose power. Floods, famine or rebellion were taken as signs that heaven's approval was gone.",
+ e:"Heaven's approval had to be earned with just rule. Losing it explained why dynasties fell."},
+{s:"China",q:"What is the Dynastic Cycle?",
+ a:"The rise and fall pattern of Chinese ruling families: a new dynasty gains power, declines, and is replaced",
+ w:["A calendar the Chinese used to plan the harvest","The order in which the Great Wall was built","A cycle of Buddhist rebirth"],
+ h:"It connects to the Mandate of Heaven. Think about what happens when a dynasty loses heaven's approval.",
+ e:"New dynasty → peace → decline and disasters → loss of the Mandate → overthrow → a new dynasty takes over."},
+{s:"China",q:"Which list shows the Five Relationships of Confucianism?",
+ a:"Ruler–subject, father–son, husband–wife, older brother–younger brother, friend–friend",
+ w:["Emperor–god, priest–temple, soldier–army, farmer–land, merchant–coin",
+    "King–queen, knight–lord, lord–serf, pope–bishop, master–slave",
+    "Teacher–student, doctor–patient, buyer–seller, judge–criminal, parent–teacher"],
+ h:"Confucius focused on family and on respect between people of higher and lower rank. Three of the five are family relationships.",
+ e:"Each relationship has duties. The person ranked higher should be kind, and the person ranked lower should be loyal and respectful."},
+{s:"China",q:"What are the basic beliefs of Daoism?",
+ a:"Live simply and in harmony with nature by following 'the Way' (the Dao)",
+ w:[["Strict laws and harsh punishments keep order","That describes Legalism."],
+    ["Respect for family and proper social roles","That describes Confucianism."],
+    "Worship of the emperor as a living god"],
+ h:"Laozi taught this philosophy. It's about going with the natural flow of the universe instead of fighting it.",
+ e:"Daoism teaches that people should live simply, avoid conflict and follow the natural order (the Dao)."},
+{s:"China",q:"What is Legalism?",
+ a:"A philosophy that people are selfish, so strict laws and harsh punishments are needed to keep order",
+ w:[["A philosophy of living in harmony with nature","That's Daoism."],
+    ["A belief in respecting elders and family duty","That's Confucianism."],
+    "A system where citizens vote on every law"],
+ h:"The Qin dynasty used this philosophy. Its view of human nature was very negative.",
+ e:"Legalism held that people are naturally bad, so the government must control them with strict laws and severe punishments."},
+{s:"China",q:"Who was Qin Shi Huangdi and why was he important?",
+ a:"China's first emperor. He unified China and standardized writing, money, weights and measures",
+ w:["The philosopher who wrote the Analects","A Mongol general who conquered China","The founder of Daoism"],
+ h:"His title literally means 'First Emperor' of the Qin dynasty.",
+ e:"He unified China in 221 BC, built roads and canals, linked the Great Wall, and made writing, coins, weights and measures the same everywhere."},
+
+/* ---------------- GREECE ---------------- */
+{s:"Greece",q:"What fortified hilltop was a feature of every Classical Greek polis?",
+ a:"The acropolis",w:["The agora (marketplace)","The ziggurat","The forum"],
+ h:"'Akros' means high and 'polis' means city: the high city. In Athens, the Parthenon sits on top of it.",
+ e:"The acropolis was a high, fortified hill with temples, and people took refuge there during attacks."},
+{s:"Greece",q:"What were Pericles's three goals for Athens?",
+ a:"Strengthen Athenian democracy, hold and strengthen the empire, and glorify Athens",
+ w:["Conquer Persia, defeat Sparta, and crown a king",
+    "End slavery, give women the vote, and abolish the army",
+    "Build the Great Wall, spread Buddhism, and unify Greece"],
+ h:"Pericles led Athens in its Golden Age. His goals were about democracy, power (the Delian League empire) and making Athens beautiful.",
+ e:"Pericles paid public officials (more democracy), used the Delian League navy (empire), and built the Parthenon (glory)."},
+{s:"Greece",q:"What great epic tells the story of the Mycenaean war against Troy?",
+ a:"The Iliad",w:["The Republic","The Aeneid","The Epic of Gilgamesh"],
+ h:"Homer wrote it about the Trojan War. Its sequel is the Odyssey.",
+ e:"Homer's Iliad tells of the Trojan War, which the Mycenaeans fought."},
+{s:"Greece",q:"Which form of Greek government is ruled by a king whose power is hereditary?",
+ a:"Monarchy",w:["Oligarchy","Direct democracy","Aristocracy"],
+ h:"'Mono' means one.",
+ e:"In a monarchy, one ruler (a king) holds power and passes it down through the family."},
+{s:"Greece",q:"Which form of Greek government is ruled by a small group of noble, landowning families?",
+ a:"Aristocracy",w:["Monarchy","Direct democracy","Theocracy"],
+ h:"'Aristos' means 'best.' The nobles believed they were the best people to rule.",
+ e:"In an aristocracy, a few noble families rule because of their birth and land."},
+{s:"Greece",q:"Which form of Greek government is ruled by a few powerful, wealthy citizens (such as merchants)?",
+ a:"Oligarchy",w:["Monarchy","Direct democracy","Theocracy"],
+ h:"'Oligos' means 'few.' The difference from aristocracy is that power comes from wealth, not noble birth.",
+ e:"In an oligarchy, a small group rules based on wealth. Sparta was ruled this way."},
+{s:"Greece",q:"Which form of government did Athens have, where citizens voted on laws themselves?",
+ a:"Direct democracy",w:["Monarchy","Oligarchy","Theocracy"],
+ h:"'Demos' means 'the people.' Athenian citizens didn't elect representatives. They voted directly in the assembly.",
+ e:"In Athenian direct democracy, citizens (free adult males) voted on laws themselves by majority rule."},
+{s:"Greece",q:"Which Greek philosopher is known for teaching by asking questions (the Socratic method)?",
+ a:"Socrates",w:["Plato","Aristotle","Thucydides"],
+ h:"The method is named after him.",
+ e:"Socrates questioned people to make them think more deeply. Athens later sentenced him to death."},
+{s:"Greece",q:"Which Greek philosopher wrote 'The Republic,' describing his idea of a perfect society?",
+ a:"Plato",w:["Socrates","Aristotle","Homer"],
+ h:"He was Socrates's student and Aristotle's teacher.",
+ e:"Plato's Republic says a perfect society should be ruled by philosopher-kings."},
+{s:"Greece",q:"Which Greek philosopher developed rules of logic and a method of observation that led to the scientific method?",
+ a:"Aristotle",w:["Socrates","Plato","Thucydides"],
+ h:"He was Plato's student and later tutored Alexander the Great.",
+ e:"Aristotle's rules of reasoning and his careful observation of nature laid the foundation for science."},
+{s:"Greece",q:"Thucydides is famous for being…",
+ a:"A historian who wrote a careful, fact-based history of the Peloponnesian War",
+ w:["The poet who wrote the Iliad","The Spartan king at Thermopylae","The teacher of Alexander the Great"],
+ h:"He wasn't a philosopher of ideas. He recorded events. He's often called the first true historian.",
+ e:"Thucydides wrote about the war between Athens and Sparta and tried to report it accurately, without myths."},
+{s:"Greece",q:"What was Alexander the Great's greatest legacy?",
+ a:"Spreading Greek culture, which blended with Persian, Egyptian and Indian cultures to form Hellenistic culture",
+ w:["Founding the Roman Republic","Building the Great Wall","Writing the first Greek alphabet"],
+ h:"His empire stretched from Greece to India. Think about what happened to the cultures in it.",
+ e:"Hellenistic culture is the mix of Greek culture with the cultures Alexander conquered."},
+{s:"Greece",q:"What was the Code of Lycurgus?",
+ a:"Sparta's laws, which created a strict military society",
+ w:["Athens's first democratic constitution","Rome's first written laws",["The Persian king's battle plans","Lycurgus was Spartan, not Persian."]],
+ h:"Lycurgus was a legendary lawgiver from the Greek city-state known for its warriors.",
+ e:"Lycurgus's laws made Sparta a military state. Boys began army training at age 7."},
+{s:"Greece",q:"What happened at the Battle of Thermopylae (480 BC)?",
+ a:"A small Greek force led by 300 Spartans held a narrow pass against the huge Persian army until a traitor showed the Persians a way around",
+ w:["Athens defeated Sparta to end the Peloponnesian War","Alexander the Great defeated the Persian king Darius",
+    ["The Greeks destroyed Troy with a wooden horse","That's the legend of the Trojan War from Homer."]],
+ h:"The Spartan king Leonidas fought King Xerxes there. The Spartans lost, but delayed the Persians.",
+ e:"The Spartans were defeated, but they bought time for the rest of Greece to prepare. Greece went on to defeat Persia."},
+{s:"Greece",q:"What was Homer famous for?",
+ a:"Writing the epic poems the Iliad and the Odyssey",w:["Inventing the Socratic method","Leading Athens in its Golden Age","Writing the first history of Greece"],
+ h:"He was a blind poet who told stories about the Trojan War and Odysseus's journey home.",
+ e:"Homer's epics taught Greeks about heroes, gods and values like courage and honor."},
+{s:"Greece",q:"What is the Greek name for a city-state?",
+ a:"Polis",w:["Acropolis","Agora","Forum"],
+ h:"It's where words like 'politics' and 'police' come from.",
+ e:"A polis was a city and the farmland around it, with its own government."},
+
+/* ---------------- ROME ---------------- */
+{s:"Rome",q:"How did Rome's geography help the Republic and Empire succeed?",
+ a:"It was in the center of the Italian peninsula and the Mediterranean, on the Tiber River and seven hills, which was good for trade and defense",
+ w:["It was on an island protected by the Atlantic Ocean","It was in the desert, far from any enemies","It was high in the Alps, so no one could reach it"],
+ h:"Look at a map: Italy sticks out into the middle of the Mediterranean Sea.",
+ e:"The central location helped trade and conquest. The Tiber River provided water and transportation, and the hills were easy to defend."},
+{s:"Rome",q:"What kind of religion did the early Romans practice?",
+ a:"Polytheism: they worshipped many gods, many borrowed from the Greeks",
+ w:[["Christianity","Christianity came much later. It wasn't legal until AD 313, and early Romans actually persecuted Christians."],
+    "Buddhism","Islam"],
+ h:"Think of Jupiter, Mars, Venus and Neptune. Were there one god or many?",
+ e:"Early Romans worshipped many gods. Most had Greek counterparts (Jupiter = Zeus). The empire did not become Christian until the AD 300s."},
+{s:"Rome",q:"What does the Roman word 'gravitas' mean?",
+ a:"Seriousness and dignity: the 'weight' of a person's character",
+ w:["Physical strength in battle","Great wealth and land","Skill in public speaking"],
+ h:"It's related to 'gravity,' meaning weight. Romans admired a person who was serious and responsible.",
+ e:"Gravitas was a key Roman virtue: carrying yourself with seriousness, dignity and responsibility."},
+{s:"Rome",q:"What were upper-class Romans called?",
+ a:"Patricians",w:[["Plebeians","Plebeians were the common people, the opposite of patricians."],"Legions","Senators' slaves"],
+ h:"These wealthy landowners came from Rome's oldest families.",
+ e:"Patricians were the aristocrats, and plebeians were the ordinary citizens."},
+{s:"Rome",q:"What were the Twelve Tables?",
+ a:"Rome's first written laws, posted in public so all citizens could know them",
+ w:["The twelve members of the Roman Senate","The twelve main Roman gods","The twelve provinces of the Roman Empire"],
+ h:"Plebeians demanded that the laws be written down so patrician judges couldn't twist them.",
+ e:"Around 450 BC, the laws were carved on twelve tablets and displayed in the Forum."},
+{s:"Rome",q:"Who fought in the Punic Wars?",
+ a:"Rome and Carthage",w:[["Rome and Greece","Not quite. 'Punic' refers to the Phoenician settlers of North Africa."],"Rome and the Gauls","Athens and Sparta"],
+ h:"Think of Hannibal crossing the Alps with elephants. Where was he from?",
+ e:"Rome fought three wars against Carthage (North Africa) from 264 to 146 BC, won, and took control of the western Mediterranean."},
+{s:"Rome",q:"Which Romans formed the First Triumvirate?",
+ a:"Julius Caesar, Pompey and Crassus",w:["Octavian, Antony and Lepidus","Romulus, Remus and Augustus","Cicero, Brutus and Cassius"],
+ h:"It was the first one, so it included Julius Caesar himself.",
+ e:"The First Triumvirate (60 BC) was a power-sharing alliance of Caesar, Pompey and the wealthy Crassus."},
+{s:"Rome",q:"Which Romans formed the Second Triumvirate?",
+ a:"Octavian, Mark Antony and Lepidus",w:["Julius Caesar, Pompey and Crassus","Brutus, Cassius and Cicero","Hannibal, Scipio and Cato"],
+ h:"It formed after Caesar's death. One member was Caesar's adopted heir.",
+ e:"Octavian, Antony and Lepidus took power after Caesar's assassination. Later they turned on each other."},
+{s:"Rome",q:"What happened to Julius Caesar after senators grew worried about his ambition?",
+ a:"He was named dictator for life, and a group of senators stabbed him to death in 44 BC",
+ w:[["He refused to disband his army and was exiled forever","He did refuse to disband his army, but that led to civil war and his rise to power. What happened at the end?"],
+    "He was crowned king of Rome and ruled peacefully","He retired to Egypt with Cleopatra"],
+ h:"Think about the Ides of March and the line 'Et tu, Brute?'",
+ e:"The senators feared Caesar would become king, so they assassinated him on the Ides of March (March 15), 44 BC."},
+{s:"Rome",q:"Whom did Octavian defeat at the Battle of Actium (31 BC)?",
+ a:"Mark Antony and Cleopatra",w:["Julius Caesar","Hannibal of Carthage","Pompey and Crassus"],
+ h:"His former partner in the Second Triumvirate teamed up with the queen of Egypt.",
+ e:"The victory left Octavian in sole control, and he became Augustus, Rome's first emperor."},
+{s:"Rome",q:"What was the Pax Romana?",
+ a:"About 200 years of peace and prosperity in the Roman Empire, starting with Augustus in 27 BC",
+ w:["The war between Rome and Carthage","The period when Rome was ruled by kings","The fall of the Western Roman Empire"],
+ h:"'Pax' means peace in Latin.",
+ e:"The Pax Romana (27 BC – AD 180) was the 'Roman Peace,' with stable government, trade and growth across the empire."},
+
+/* ---------------- BYZANTINE & EARLY MIDDLE AGES ---------------- */
+{s:"Byzantine & Middle Ages",q:"Which features defined the Byzantine Empire?",
+ a:"Capital at Constantinople, Greek language, Orthodox Christianity, and a powerful emperor who kept Roman law and traditions",
+ w:["Capital at Rome, Latin language, and rule by the pope","Capital at Baghdad, Arabic language, and rule by a caliph","Capital at Paris, French language, and rule by feudal lords"],
+ h:"It was the eastern half of the Roman Empire, which survived after the West fell. Where was its capital?",
+ e:"The Byzantine Empire continued the Roman Empire in the east for about 1,000 years, but its culture was Greek and Orthodox Christian."},
+{s:"Byzantine & Middle Ages",q:"What was Justinian I's most important contribution to law?",
+ a:"Justinian's Code, which collected and organized ancient Roman laws into one system",
+ w:["The Twelve Tables","The Magna Carta","The 95 Theses"],
+ h:"It's named after him.",
+ e:"Justinian's Code organized centuries of Roman law, and it still influences legal systems today. He ruled as an autocrat with complete power."},
+{s:"Byzantine & Middle Ages",q:"What was the Iconoclast Controversy about?",
+ a:"Whether religious images (icons) of Jesus, Mary and the saints should be allowed, or banned as idol worship",
+ w:["Whether the pope or the emperor should collect taxes","Who should succeed Muhammad as leader","Whether to sell indulgences"],
+ h:"An 'icon' is a holy picture and 'clast' means breaker.",
+ e:"Byzantine Emperor Leo III banned icons in the 700s. The pope disagreed, which widened the split between the eastern and western churches."},
+{s:"Byzantine & Middle Ages",q:"What finally caused the fall of Constantinople in 1453?",
+ a:"The Ottoman Turks, led by Mehmed II, broke through its walls with huge cannons",
+ w:["The Black Death wiped out the entire city","Charlemagne's army conquered it","The Vikings burned it down"],
+ h:"The city became the capital of a Muslim Turkish empire and was later renamed Istanbul.",
+ e:"Earlier events weakened the city, including the Crusaders' sack in 1204 and Turkish attacks. The Ottomans finished it off in 1453."},
+{s:"Byzantine & Middle Ages",q:"How did Charlemagne unify much of Western Europe?",
+ a:"He conquered new lands, spread Christianity, sent royal agents to check on local nobles, and was crowned Emperor of the Romans by the pope in 800",
+ w:["He signed a peace treaty with the Byzantine emperor and shared power","He converted to Islam and allied with the caliph","He held elections in each kingdom he conquered"],
+ h:"The pope crowned him on Christmas Day in the year 800.",
+ e:"Charlemagne used war, the Church and good administration (royal agents called missi dominici) to build the Carolingian Empire."},
+{s:"Byzantine & Middle Ages",q:"Why was Charles Martel's victory at the Battle of Tours (732) important?",
+ a:"It stopped Muslim forces from advancing further into Western Europe and kept France Christian",
+ w:["It ended the Roman Empire","It started the Crusades","It made William king of England"],
+ h:"Martel's army defeated an army that had come north from Muslim Spain.",
+ e:"The battle stopped the Muslim advance into France. Western Europe stayed Christian."},
+{s:"Byzantine & Middle Ages",q:"How did William the Conqueror's victory at Hastings (1066) change England?",
+ a:"Norman lords replaced Anglo-Saxon ones, feudalism was set up with vassals loyal to the king, the Domesday Book recorded property for taxes, and French blended into English",
+ w:["England became a democracy","England converted from Christianity to paganism","England became part of the Byzantine Empire"],
+ h:"William was from Normandy, in France. What would he bring with him?",
+ e:"William gave land to Norman nobles, made every vassal swear loyalty to him, and surveyed the land for taxes. Norman French mixed into English for centuries."},
+
+/* ---------------- FEUDALISM & LATE MIDDLE AGES ---------------- */
+{s:"Feudalism",q:"How did feudalism work?",
+ a:"Lords gave land (fiefs) to vassals and knights, who in exchange promised loyalty and military service",
+ w:["Citizens voted for their lords every year","Merchants ran the government through banks","The pope owned all the land and paid knights in gold"],
+ h:"It's a trade: land in exchange for fighting.",
+ e:"Feudalism was a political and military system built on exchanging land for loyalty and protection."},
+{s:"Feudalism",q:"What was manorialism?",
+ a:"An economic system where serfs worked the lord's land and gave him part of their crops in exchange for protection and a place to live",
+ w:["A system where knights traded weapons for gold","A system where kings were elected by serfs","A church tax paid by lords"],
+ h:"The manor was the lord's estate. Who did the farming there?",
+ e:"Serfs were bound to the manor. They farmed and paid dues, and the lord protected them. Each manor produced almost everything it needed."},
+{s:"Feudalism",q:"How did the Black Death spread, and how did it change feudalism?",
+ a:"Fleas on rats spread it along trade routes. It killed about one-third of Europe, and the worker shortage let peasants demand wages, which weakened feudalism",
+ w:["It spread through polluted rivers and made lords even more powerful","It was spread by Crusaders and only affected the Middle East","It spread through spoiled food and ended the Catholic Church"],
+ h:"Think about what happens when there are suddenly far fewer workers. Who gains bargaining power?",
+ e:"Between 1347 and 1351 the plague killed millions. With so few workers left, surviving peasants could demand pay and freedom, and the manor system broke down."},
+{s:"Feudalism",q:"Why did Pope Urban II call for the Crusades?",
+ a:"To take back the Holy Land (Jerusalem) from Muslim control and help the Byzantine emperor against the Turks",
+ w:["To stop the Protestant Reformation","To conquer China and open the Silk Road","To punish Charlemagne"],
+ h:"The Byzantine emperor asked the pope for help in 1095. Which city was holy to Christians?",
+ e:"Urban II called the First Crusade in 1095 to recapture Jerusalem and defend the Byzantine Empire."},
+{s:"Feudalism",q:"What was a major result of the Crusades?",
+ a:"Christians did not keep the Holy Land, but trade with the East grew, and the power of kings increased while feudal lords weakened",
+ w:["Christians kept Jerusalem permanently","Islam disappeared from the Middle East","Europe stopped trading with Asia completely"],
+ h:"Crusaders came home with spices, silks and new ideas. Did Christians keep control of Jerusalem?",
+ e:"Muslims retook Jerusalem in 1187. The lasting effects were more trade, more interest in the wider world, and stronger kings."},
+{s:"Feudalism",q:"What was the Reconquista?",
+ a:"The centuries-long Christian campaign to drive Muslim rulers out of Spain and Portugal, completed in 1492",
+ w:["The Muslim conquest of Constantinople","The rebuilding of Rome after it fell","Luther's campaign to reform the Church"],
+ h:"'Reconquest.' Ferdinand and Isabella finished it by taking Granada.",
+ e:"The Reconquista united Spain as a Catholic nation. It was followed by the Inquisition and the expulsion of Jews and Muslims."},
+
+/* ---------------- ISLAM ---------------- */
+{s:"Islam",q:"Who founded Islam?",
+ a:"Muhammad",w:["Abraham","Abu al-Abbas","Moses"],
+ h:"He was a merchant from Mecca who Muslims believe received messages from God (Allah).",
+ e:"Muhammad began preaching Islam around AD 610 in Mecca."},
+{s:"Islam",q:"What do Judaism, Christianity and Islam have in common?",
+ a:"All three are monotheistic (one God) and trace their roots back to Abraham",
+ w:["All three worship many gods","All three began in India","All three use the Quran as their only holy book"],
+ h:"They are sometimes called the 'Abrahamic religions.'",
+ e:"All three are monotheistic and trace back to Abraham. Their holy texts differ: the Torah (Judaism), the Bible (Christianity) and the Quran (Islam)."},
+{s:"Islam",q:"Which holy book goes with which religion?",
+ a:"Torah – Judaism; Bible – Christianity; Quran – Islam",
+ w:["Quran – Judaism; Torah – Christianity; Bible – Islam","Vedas – Judaism; Bible – Christianity; Analects – Islam","Bible – Judaism; Quran – Christianity; Torah – Islam"],
+ h:"The Quran contains the messages Muslims believe were revealed to Muhammad.",
+ e:"Jews follow the Torah, Christians the Bible (Old and New Testament), and Muslims the Quran."},
+{s:"Islam",q:"What caused the split between Sunni and Shiite Muslims?",
+ a:"A disagreement over who should lead the Muslim community after Muhammad died",
+ w:["A disagreement over whether to build mosques","Whether Muslims should pray toward Mecca","Whether to trade with Europe"],
+ h:"Muhammad died without naming a successor.",
+ e:"Shiites believed the leader should be Ali, Muhammad's relative. Sunnis accepted caliphs chosen by the community."},
+{s:"Islam",q:"How were the Umayyad and Abbasid Caliphates different?",
+ a:"The Umayyads ruled from Damascus and conquered from North Africa into Spain. The Abbasids overthrew them, moved the capital to Baghdad, and started a golden age",
+ w:["The Umayyads were Christian and the Abbasids were Jewish","The Umayyads ruled China and the Abbasids ruled India","They were the same dynasty with two names"],
+ h:"Each caliphate had a different capital city. The Abbasids built a famous new one on the Tigris River.",
+ e:"The Umayyads (661–750) expanded the empire. Abu al-Abbas founded the Abbasids (750–1258), who built a strong government and a center of learning in Baghdad."},
+
+/* ---------------- RENAISSANCE ---------------- */
+{s:"Renaissance",q:"Why did the Renaissance begin in Italian city-states like Florence?",
+ a:"Wealth from trade and banking, rich patrons like the Medici, and the ruins and texts of ancient Rome",
+ w:["They had the strongest armies in Europe","The pope banned art everywhere else","The Black Death never reached Italy"],
+ h:"Think of money, patrons and the classical past all in one place.",
+ e:"Italian merchants were rich, families like the Medici paid artists, and Roman heritage was all around them."},
+{s:"Renaissance",q:"How did wealthy patrons like the Medici family encourage the Renaissance?",
+ a:"They paid artists, architects and scholars to create works, which funded art and learning",
+ w:["They banned all religious art","They forced artists to work only for the Church for free","They closed universities to save money"],
+ h:"A 'patron' is someone who sponsors an artist's work with money.",
+ e:"The Medici family banked a fortune and spent it supporting artists like Michelangelo and Botticelli."},
+{s:"Renaissance",q:"Why is Leonardo da Vinci called a 'Renaissance Man'?",
+ a:"He was skilled in many fields: painting, science, engineering, anatomy and invention",
+ w:["He was the first person born during the Renaissance","He ruled Florence as a king","He invented the printing press"],
+ h:"A 'Renaissance man' is good at many different things.",
+ e:"Leonardo painted the Mona Lisa and The Last Supper, and he also filled notebooks with inventions and anatomy studies."},
+{s:"Renaissance",q:"What was an important effect of the printing press?",
+ a:"Books became cheaper and more common, so ideas spread faster and more people learned to read",
+ w:["Books became rarer and more expensive","People stopped reading the Bible","Only priests were allowed to own books"],
+ h:"Before the press, books were copied by hand. What happens when they can be made quickly?",
+ e:"Gutenberg's press (around 1450) spread new ideas, including Luther's, across Europe very quickly."},
+{s:"Renaissance",q:"What was the first full-sized book Gutenberg printed?",
+ a:"The Bible",w:["The Iliad","The Quran","The 95 Theses"],
+ h:"It's the most famous religious book in Christian Europe.",
+ e:"The Gutenberg Bible was printed around 1455."},
+{s:"Renaissance",q:"What was Renaissance humanism?",
+ a:"A movement focused on human potential and achievement, based on studying classical Greek and Roman writings",
+ w:["A belief that humans should give up all worldly things","A religion that replaced Christianity","A medical movement to cure the plague"],
+ h:"Humanists studied history, poetry and philosophy from ancient Greece and Rome.",
+ e:"Humanism moved away from medieval scholasticism, which used reason mainly to support Church teaching. Humanists turned to classical texts and celebrated what people could achieve."},
+
+/* ---------------- REFORMATION ---------------- */
+{s:"Reformation",q:"What did Martin Luther teach?",
+ a:"People are saved by faith in God alone, and the Bible, not the pope, is the final authority",
+ w:["Good works and indulgences earn a place in heaven","The pope can never be wrong","Only priests may read the Bible"],
+ h:"His key ideas were 'faith alone' and 'scripture alone.'",
+ e:"Luther taught salvation by faith alone, the Bible as the only authority, and that all believers are equal before God."},
+{s:"Reformation",q:"What was the main purpose of Luther's 95 Theses?",
+ a:"To protest the sale of indulgences and other abuses in the Catholic Church",
+ w:[["To raise money to free souls from purgatory","That's what indulgences claimed to do. Luther was arguing against them."],
+    "To declare himself pope","To start a war with the Holy Roman Emperor"],
+ h:"He posted them in 1517 in Wittenberg as arguments against something the Church was selling.",
+ e:"The 95 Theses challenged the sale of indulgences and started the Protestant Reformation."},
+{s:"Reformation",q:"What was the practice of selling indulgences?",
+ a:"The Church sold pardons that claimed to reduce punishment for sins, in exchange for money",
+ w:["Selling Bibles to raise money for schools","Selling land to knights","Selling tickets to see the pope"],
+ h:"The Church sold them to raise money, partly to rebuild St. Peter's Basilica in Rome.",
+ e:"People paid for indulgences to shorten their own or a loved one's punishment after death. Luther believed only God could forgive sins."},
+{s:"Reformation",q:"What happened at the Diet of Worms (1521)?",
+ a:"Luther was ordered to take back his teachings, refused, and was declared an outlaw. A friendly prince then hid him to protect him",
+ w:["Luther agreed to take back everything and rejoined the Church","The pope was overthrown","Luther was crowned emperor"],
+ h:"A 'diet' was a formal assembly. Emperor Charles V demanded that Luther recant. Did he?",
+ e:"Luther refused to recant ('Here I stand'). Charles V declared him an outlaw, and Prince Frederick the Wise hid him in a castle."},
+{s:"Reformation",q:"How did the Reformation change Christianity?",
+ a:"It split Western Christianity into Catholic and Protestant churches, and the Catholic Church responded with the Counter-Reformation",
+ w:["It united all Christians under one pope","It ended Christianity in Europe","It made Islam the main religion of Germany"],
+ h:"After Luther and Calvin, was there still one Western church, or more than one?",
+ e:"New Protestant churches (Lutheran, Calvinist, Anglican) formed. The Catholic Church reformed itself through the Council of Trent."}
+];
+
+/* ---------------- APP ---------------- */
+const $ = id => document.getElementById(id);
+const SECTIONS = [...new Set(QUESTIONS.map(q => q.s))];
+let deck = [], i = 0, firstTry = 0, missedThis = false, results = [];
+
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a;}
+function show(id){["start","quiz","results"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+
+function buildStart(){
+  $("sections").innerHTML = SECTIONS.map(s=>{
+    const n = QUESTIONS.filter(q=>q.s===s).length;
+    return `<label><input type="checkbox" value="${s}" checked> ${s}<span class="c">${n}</span></label>`;
+  }).join("");
+  $("sections").addEventListener("change",updateCount);
+  updateCount();
+}
+function chosen(){return [...$("sections").querySelectorAll("input:checked")].map(x=>x.value);}
+function updateCount(){
+  const n = QUESTIONS.filter(q=>chosen().includes(q.s)).length;
+  $("countNote").textContent = n ? `${n} questions` : "Select at least one unit";
+  $("startBtn").disabled = !n;
+}
+$("allBtn").onclick=()=>{$("sections").querySelectorAll("input").forEach(x=>x.checked=true);updateCount();};
+$("noneBtn").onclick=()=>{$("sections").querySelectorAll("input").forEach(x=>x.checked=false);updateCount();};
+
+function begin(list){
+  deck = shuffle(list); i = 0; firstTry = 0; results = [];
+  show("quiz"); render();
+}
+$("startBtn").onclick=()=>begin(QUESTIONS.filter(q=>chosen().includes(q.s)));
+
+const praise = ["Correct!","Nice work!","You got it!","Exactly right!","Great job!","Spot on!","Well done!","Nailed it!"];
+const retryPraise = ["Got it now!","There you go!","That's it!","Yes, now you've got it!"];
+
+function render(){
+  const q = deck[i]; missedThis = false;
+  $("pos").textContent = `Question ${i+1} of ${deck.length}`;
+  $("live").textContent = `First-try correct: ${firstTry}`;
+  $("prog").style.width = `${(i/deck.length)*100}%`;
+  $("sec").textContent = q.s;
+  $("qtext").textContent = q.q;
+  $("fb").innerHTML = "";
+  $("nextBtn").classList.add("hidden");
+  const opts = shuffle([{t:q.a,ok:true}, ...q.w.map(w=>Array.isArray(w)?{t:w[0],n:w[1]}:{t:w})]);
+  $("opts").innerHTML = "";
+  opts.forEach((o,idx)=>{
+    const b = document.createElement("button");
+    b.className="opt";
+    b.innerHTML = `<span class="k">${"ABCD"[idx]}</span><span></span>`;
+    b.lastChild.textContent = o.t;
+    b.onclick = ()=>pick(b,o,q);
+    $("opts").appendChild(b);
+  });
+}
+
+function pick(btn,o,q){
+  if(o.ok){
+    btn.classList.add("right");
+    $("opts").querySelectorAll(".opt").forEach(b=>b.disabled=true);
+    if(!missedThis) firstTry++;
+    results.push({q,ok:!missedThis});
+    const msg = missedThis ? retryPraise[Math.floor(Math.random()*retryPraise.length)]
+                           : praise[Math.floor(Math.random()*praise.length)];
+    $("fb").innerHTML = `<div class="fb good"><b>✓ ${msg}</b><span></span></div>`;
+    $("fb").querySelector("span").textContent = q.e;
+    $("live").textContent = `First-try correct: ${firstTry}`;
+    const nb=$("nextBtn"); nb.textContent = i===deck.length-1 ? "See results →" : "Next question →";
+    nb.classList.remove("hidden"); nb.focus();
+  } else {
+    missedThis = true;
+    btn.classList.add("wrong"); btn.disabled = true;
+    const note = o.n ? `<p style="margin:0 0 6px"></p>` : "";
+    $("fb").innerHTML = `<div class="fb bad"><b>✗ Not quite. Try again!</b>${note}<span><strong>Hint:</strong> </span></div>`;
+    if(o.n) $("fb").querySelector("p").textContent = o.n;
+    $("fb").querySelector("span").append(q.h);
+  }
+}
+
+$("nextBtn").onclick=()=>{ i++; if(i<deck.length) render(); else finish(); };
+$("quitBtn").onclick=()=>{ if(results.length) finish(); else show("start"); };
+
+function finish(){
+  show("results");
+  const n = results.length, pct = Math.round(firstTry/n*100);
+  $("final").textContent = `${firstTry} / ${n}  (${pct}%)`;
+  $("verdict").textContent = pct>=90 ? "Excellent. You're ready for this material!"
+    : pct>=75 ? "Solid work. Review the missed questions below and you'll be in great shape."
+    : pct>=60 ? "Good start. Go over the missed questions, then practice them again."
+    : "Keep at it. Focus on one unit at a time and retry the questions you missed.";
+  const rows = SECTIONS.map(s=>{
+    const r = results.filter(x=>x.q.s===s); if(!r.length) return "";
+    const ok = r.filter(x=>x.ok).length;
+    return `<tr><td>${s}</td><td class="n">${ok} / ${r.length}</td></tr>`;
+  }).join("");
+  $("breakdown").innerHTML = `<tr><th>Unit</th><th class="n">First try</th></tr>${rows}`;
+  const missed = results.filter(x=>!x.ok);
+  $("retryMissed").classList.toggle("hidden",!missed.length);
+  $("missedWrap").innerHTML = missed.length ? `<h2>Review these</h2><ol class="missed"></ol>` : "<p>No misses. Perfect round!</p>";
+  missed.forEach(m=>{
+    const li=document.createElement("li");
+    li.innerHTML=`<div></div><div class="ans"></div>`;
+    li.children[0].textContent=m.q.q; li.children[1].textContent="→ "+m.q.a;
+    $("missedWrap").querySelector("ol").appendChild(li);
+  });
+  $("retryMissed").onclick=()=>begin(missed.map(m=>m.q));
+}
+$("again").onclick=()=>show("start");
+
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden")) return;
+  const k = e.key.toUpperCase(), idx = "ABCD1234".indexOf(k)%4;
+  if(idx>=0 && "ABCD1234".includes(k)){
+    const b = $("opts").querySelectorAll(".opt")[idx]; if(b && !b.disabled) b.click();
+  }
+  if(e.key==="Enter" && !$("nextBtn").classList.contains("hidden")) $("nextBtn").click();
+});
+
+buildStart();
+</script>
+</body>
+</html>

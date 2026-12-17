@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Administration Core Exam – Practice Quiz</title>
+<style>
+  :root{
+    --paper:#faf6ee; --card:#fffdf8; --ink:#2b2620; --muted:#7a6f61; --line:#e6dccb;
+    --accent:#8a4b2a; --accent2:#a65d36; --good:#2f7d4f; --goodbg:#e6f4ea; --bad:#b23b3b; --badbg:#fbe9e7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;margin:6px 0 2px;color:var(--accent)}
+  header p{margin:0 0 16px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(80,60,30,.06)}
+  h2{font-family:Georgia,serif;margin-top:0}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:12px 0}
+  .units label,.opt-row label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+  .units input,.opt-row input{width:20px;height:20px;accent-color:var(--accent)}
+  .units .ct{margin-left:auto;color:var(--muted);font-size:.9rem}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:10px 16px}
+  .primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;padding:12px 22px}
+  .primary:hover{background:var(--accent2)}
+  .primary:disabled{opacity:.45;cursor:not-allowed}
+  .link{background:none;border:none;color:var(--muted);text-decoration:underline;padding:6px 0}
+  .progress{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+  .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent);background:#f3e7da;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+  .q{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:4px 0 16px}
+  .choices{display:flex;flex-direction:column;gap:10px}
+  .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:54px;font-size:1rem}
+  .choice:hover:not(:disabled){border-color:var(--accent2)}
+  .choice .k{flex:0 0 28px;height:28px;border-radius:50%;background:#f3e7da;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .choice.wrong{border-color:var(--bad);background:var(--badbg);color:#7a2a2a;opacity:.85}
+  .choice.wrong .k{background:var(--bad);color:#fff}
+  .choice.right{border-color:var(--good);background:var(--goodbg)}
+  .choice.right .k{background:var(--good);color:#fff}
+  .choice:disabled{cursor:default}
+  .fb{margin-top:16px;padding:14px;border-radius:12px;display:none}
+  .fb.bad{display:block;background:var(--badbg);border:1px solid #f0c4be}
+  .fb.good{display:block;background:var(--goodbg);border:1px solid #bfe0c9}
+  .fb strong{display:block;margin-bottom:4px}
+  .big{font-family:Georgia,serif;font-size:2.6rem;color:var(--accent);margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0}
+  td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+  td.n{text-align:right;white-space:nowrap}
+  .missed li{margin-bottom:10px}
+  .missed .ans{color:var(--good);font-weight:600}
+  .hidden{display:none}
+  .small{font-size:.88rem;color:var(--muted)}
+  @media (max-width:520px){.q{font-size:1.12rem}.big{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Business Administration Core Exam</h1>
+    <p>Practice quiz · Test 1328 · 100 questions</p>
+  </header>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <h2>Pick your topics</h2>
+    <div id="units" class="units"></div>
+    <div class="row">
+      <button id="allBtn">Select all</button>
+      <button id="noneBtn">Clear all</button>
+    </div>
+    <div class="opt-row" style="margin-top:12px">
+      <label><input type="checkbox" id="shuffleAns"> Shuffle the answer choices (off = same A–D order as the exam)</label>
+    </div>
+    <div class="row">
+      <button class="primary" id="startBtn">Start quiz</button>
+      <span id="count" class="small"></span>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><span id="pText"></span><span id="sText"></span></div>
+    <div class="bar"><div id="pBar"></div></div>
+    <span class="tag" id="qTag"></span>
+    <div class="q" id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="row">
+      <button class="primary hidden" id="nextBtn">Next →</button>
+    </div>
+    <div class="row"><button class="link" id="endBtn">End quiz &amp; see results</button></div>
+    <p class="small">Keys: A–D or 1–4 to answer · Enter for Next</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <h2>Your results</h2>
+    <div class="big" id="rScore"></div>
+    <p id="rVerdict"></p>
+    <h3>By topic</h3>
+    <table id="rUnits"></table>
+    <div id="rMissedWrap">
+      <h3>Questions to review</h3>
+      <ol class="missed" id="rMissed"></ol>
+    </div>
+    <div class="row">
+      <button class="primary" id="retryMissed">Practice the ones I missed</button>
+      <button id="restart">Back to start</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== QUESTION DATA =====
+   s: topic code   q: question   a: correct answer   w: three wrong answers (in exam order)
+   p: position of the correct answer in the original exam (0=A,1=B,2=C,3=D)
+   h: hint (shown after a wrong pick)   e: short explanation (shown after the right pick)
+   Exam question number = position in this array + 1.
+*/
+const UNITS = {
+  CO:"Communication",
+  EI:"Emotional Intelligence & Personal Skills",
+  FI:"Finance",
+  EC:"Economics & Business Ownership",
+  OP:"Operations & Management",
+  NF:"Information Management",
+  PD:"Professional Development",
+  CR:"Customer Relations & Marketing"
+};
+
+const QUESTIONS = [
+{s:"CO",q:"A coworker asks you, “What did I miss in yesterday's meeting?” What type of question is this?",a:"Open",w:["Leading","Inappropriate","Closed"],p:3,h:"Can this question be answered with a simple yes or no?",e:"Open questions (often starting with what, why or how) invite a full answer, not just yes or no."},
+{s:"EI",q:"If you are considering the possible consequences of each decision you could make, you are",a:"assessing risk.",w:["staying calm.","focusing on creativity.","practicing mindfulness."],p:3,h:"Thinking about what could go right or wrong with each choice is a way of measuring what?",e:"Assessing risk means weighing the possible outcomes and consequences of your decisions."},
+{s:"FI",q:"A private student loan differs from a federal student loan in that private student loans",a:"can be made by banks and credit unions.",w:["are made by the government.","are less expensive than federal student loans.","have terms and conditions set by the law."],p:0,h:"Think about who lends the money in a “private” loan versus a federal one.",e:"Private loans come from banks, credit unions and similar lenders that set their own terms. Federal loans come from the government, usually cost less, and have terms set by law."},
+{s:"EI",q:"When challenging the status quo, which of the following should you expect to receive from others affected by the change:",a:"Resistance",w:["Support","Respect","Acceptance"],p:1,h:"How do most people react when someone wants to change the way things have always been done?",e:"Most people dislike change, so expect pushback (resistance) when you challenge the status quo."},
+{s:"FI",q:"Which of the following are examples of ownership investments:",a:"Collectibles and real estate",w:["Savings accounts and stocks","Stocks and bonds","Certificates of deposit and bonds"],p:3,h:"Ownership means you buy all or part of something. Savings accounts, CDs and bonds are money you lend to someone else.",e:"Collectibles, real estate and stocks are ownership investments. Savings accounts, CDs and bonds are lending investments."},
+{s:"FI",q:"When reconciling bank statements, it is important to consider",a:"checks that have not cleared.",w:["the number of transactions.","the types of payroll deposits.","services not available online."],p:0,h:"Why might your checkbook balance be different from the balance on the bank statement?",e:"Checks you've written may not have reached the bank yet, so subtract them from the statement balance to get the true amount."},
+{s:"NF",q:"Todd created a graphic organizer to illustrate his business's quality-control processes. He used a combination of pictures, graphs, and simple statements to sequentially present the information. What did Todd develop?",a:"Storyboard",w:["Outline","Proposal","Draft"],p:3,h:"Which choice is a visual tool, like the panels used to plan a movie scene by scene?",e:"A storyboard presents information in order using pictures, graphs and short statements. Outlines, drafts and proposals aren't graphic organizers."},
+{s:"CO",q:"Which of the following is an effective strategy to use before beginning to read:",a:"Think about what you want to learn.",w:["Consult a glossary.","Take notes.","Summarize the information."],p:2,h:"The question says BEFORE you start. Which choices happen during or after reading?",e:"Setting a purpose before reading guides your focus. Notes and glossaries are used while reading; summarizing comes after."},
+{s:"OP",q:"It is appropriate for an employee to report their employer's noncompliance with health and safety regulations to the appropriate government agency when",a:"the employer does not take steps to correct the issue.",w:["the housekeeping staff disposes of the company's hazardous materials.","a vendor does not have a ventilation system that meets code.","a coworker blocks the fire escape route with boxes of old files."],p:0,h:"Usually you tell your supervisor first. When would going outside the company make sense?",e:"Give the employer a chance to fix the problem first. If they don't, report it to the government agency."},
+{s:"PD",q:"Which of the following can have a negative effect on your health:",a:"Getting insufficient calories",w:["Standing up straight","Using relaxation techniques","Moving your body"],p:2,h:"Three of these are healthy habits. Which one is not?",e:"Your body needs enough calories and nutrients. Not eating enough harms your health."},
+{s:"FI",q:"Melissa writes checks to pay for her rent, utilities, and groceries, and she keeps a record of all these transactions in her check register. Keeping an accurate check register helps Melissa",a:"track the amount of money she has spent.",w:["determine when she needs to add funds to her savings account.","understand the checking account's restrictions and fees.","decide when to order new checks."],p:1,h:"What exactly does she write down in the register each time she writes a check?",e:"A check register records each check's date, payee and amount, so it tracks how much money has been spent."},
+{s:"NF",q:"Which of the following situations best demonstrates why businesses should retain their records:",a:"A business is planning to sell out to another company.",w:["A business is planning to send anniversary cards to employees on the date of their employment.","A business is planning to send press releases to the local newspaper.","A business is planning to use webinars for employee training."],p:2,h:"Which situation would require a business to prove what it's worth?",e:"A business being sold needs records of its income, expenses and investments to prove its value to the buyer."},
+{s:"OP",q:"An incident report form used by a business would include information about the",a:"location of the incident.",w:["frequency of this type of incident.","accident history of the employee.","medical costs incurred."],p:3,h:"An incident report is filled out right after ONE accident. What details are known at that moment?",e:"An incident report records the specific details of one accident, like where it happened. Frequency and history come from many reports, and medical costs aren't known yet."},
+{s:"FI",q:"Which of the following is fiat money:",a:"A $20 bill",w:["Gold","A credit card","A check"],p:0,h:"Fiat money has no value of its own. Its value comes from government backing.",e:"Paper currency like a $20 bill is fiat money: it's valuable because the government backs it. Gold has value on its own."},
+{s:"EC",q:"Which of the following is an example of a noneconomic want:",a:"Warm, sunny day",w:["Part-time job","Haircut","Ticket to a rock concert"],p:1,h:"A noneconomic want is something money can't buy.",e:"A warm, sunny day is free and can't be bought. The others are economic wants with a money value."},
+{s:"NF",q:"Camille is conducting research for a report about the mercury levels in fish. Which of the following is the most reliable source for Camille to use:",a:"An online article that was written last month by a well-known marine biologist",w:["A newsletter from a nonprofit organization that studies the effects of air pollution","A recent blog entry that was written by Dr. Harold Corning, a retired brain surgeon","A chapter from a high school physics textbook that was published in 2001"],p:1,h:"Look for an expert in the right field AND recent information.",e:"A marine biologist studies sea life, and the article is recent. The others are off-topic, outside the author's expertise, or outdated."},
+{s:"CO",q:"Zack receives a question that he does not understand from a customer. Zack should",a:"paraphrase the question and repeat it back to the customer.",w:["answer the question as best he can.","transfer the question to a colleague.","ignore the question and change the subject."],p:3,h:"Before answering, how can Zack make sure he understands what's being asked?",e:"Restating the question lets Zack confirm he understands before he answers."},
+{s:"PD",q:"Should a job applicant let the interviewer know at the end of an initial job interview that they would like to have the job?",a:"Yes, the applicant should say that they would really like to be hired.",w:["No, the applicant should wait for the interviewer to offer the job.","Yes, the applicant can expect to be hired during the interview.","No, the applicant will seem to be too anxious to find a job."],p:0,h:"Interviewers want to know who's truly interested. But are people usually hired on the spot?",e:"Saying you want the job shows interest and helps the interviewer decide. People are rarely hired at a first interview, though."},
+{s:"EC",q:"What type of economic resource is being described in the following situations: salespeople waiting on customers, managers instructing employees, and insurance agents selling policies?",a:"Human",w:["Limited","Capital","Natural"],p:1,h:"What do salespeople, managers and insurance agents all have in common?",e:"Human resources are people who work to produce goods and services."},
+{s:"CO",q:"Which of the following is an effective way for employees to use the internet to help reinforce their employers' brand and goals:",a:"Share company news and updates on their personal social media accounts",w:["Post embarrassing stories about their employers on job listing sites","Avoid mentioning their employers on their personal social media accounts","Write bad reviews of their employers on job listing sites"],p:1,h:"Which choice actually spreads positive word about the company?",e:"Sharing company news on personal social media helps promote the employer. Staying silent doesn't help, and negative posts hurt."},
+{s:"CO",q:"Due to a slump in sales, the RLT Company has decided to lay off 45 workers. Walter, an RLT manager, must choose three employees from within his department to let go. Walter must base his decision regarding the layoffs strictly on facts and data. Walter must be able to defend his decision",a:"objectively.",w:["subjectively.","quarterly.","inductively."],p:2,h:"Facts and data, not feelings. Which word means that?",e:"Defending a decision objectively means using facts, not emotions. Subjective means based on feelings."},
+{s:"OP",q:"Where can you find information about the work, schedule, and resources for a project?",a:"A project plan",w:["A mission statement","A code of conduct","A marketing plan"],p:1,h:"Which document is made for one specific project?",e:"A project plan pulls together a project's work, schedule and assigned resources."},
+{s:"EI",q:"What is a major interpersonal reason that people lose their jobs?",a:"They are unable to get along with others.",w:["They struggle with self-esteem.","They cannot carry out job tasks.","They lack technical knowledge."],p:2,h:"“Interpersonal” means between people.",e:"Many people lose jobs because they can't get along with supervisors, coworkers or customers. The other choices aren't about relationships."},
+{s:"EI",q:"What is one way to develop commitment to your team?",a:"Collaborate on team guidelines, goals, and expectations.",w:["Split up tasks between group members.","Pay attention to teammates' facial expressions.","Prepare for any unexpected changes."],p:1,h:"You're more likely to stick with a plan you helped create.",e:"When team members help set the guidelines and goals, they're more committed to following through."},
+{s:"PD",q:"An effective technique in conducting a job search is writing to personnel directors and",a:"addressing them by name.",w:["asking them to respond immediately.","inviting them to lunch.","requesting salary information."],p:3,h:"What small personal touch shows you did your homework?",e:"Using the director's name shows real interest, and letters addressed to a specific person are more likely to be read."},
+{s:"PD",q:"Employees who arrive at work on time and direct their own work-related activities during the course of the day usually possess positive __________ skills.",a:"self-management",w:["self-conceptual","inner-qualitative","personal-orientation"],p:2,h:"Directing your own activities means you are ___ yourself.",e:"Self-management is the ability to control your own activities, behavior and attitude at work."},
+{s:"PD",q:"Patrick is having trouble working with one of his coworkers on a company project. He isn't sure what's wrong, but he knows that his coworker isn't contributing quality work to the project. If Patrick wants to solve this problem, what is the first step he should take?",a:"Define the problem",w:["Involve another coworker","Fix the problem","Ignore the problem"],p:3,h:"Patrick isn't sure what's wrong. What must he figure out before he can fix it?",e:"The first step in solving a problem is defining what it really is; poor work may only be a symptom."},
+{s:"OP",q:"After replacing a light bulb in a ceiling fixture above the selling floor, an employee should immediately",a:"put away the ladder.",w:["dispose of the old bulb.","determine their next assignment.","answer their phone."],p:2,h:"This is on the selling floor where customers walk. What's the safety hazard?",e:"Anything left on the selling floor, like a ladder, is dangerous for customers and staff, so put it away right away."},
+{s:"EI",q:"Stephanie is leading change at work by organizing a drive to benefit the local food bank. It is the first time her business has undertaken a task like this. Stephanie is using her interpersonal relationships with coworkers to get them excited and involved in the project. Which characteristic of a change leader is Stephanie displaying in this situation?",a:"Relates to others in a positive way",w:["Sense of urgency","Not afraid to “go for it”","Loves to learn new things"],p:2,h:"Focus on how she's using her relationships with coworkers.",e:"Using her relationships to get coworkers excited shows she relates to others in a positive way."},
+{s:"EI",q:"An employee who comments, “Rules are made to be broken; don't worry about completing those forms correctly,” is exhibiting a(n) __________ attitude.",a:"negative",w:["progressive","assertive","creative"],p:1,h:"Is ignoring company rules a good or bad attitude?",e:"Disregarding company policies shows a negative attitude. Progressive, assertive and creative are positive traits."},
+{s:"EI",q:"Gabriel decides to take a class that will teach him a new skill. He is showing initiative by preparing for",a:"advancement.",w:["detachment.","retirement.","unemployment."],p:2,h:"Why do employees usually learn new skills? To move ___ in their careers.",e:"Learning new skills shows initiative and prepares you to move up (advance) at work."},
+{s:"EI",q:"Rashida has many obligations that fill her schedule every day. She is often running from event to event and rarely has time to complete her work to the best of her ability. Rashida is",a:"overcommitted.",w:["prioritized.","a goal setter.","a perfectionist."],p:3,h:"She's taken on more than she can do well.",e:"Being overcommitted means taking on more obligations than you can realistically handle."},
+{s:"FI",q:"Failing to pay credit card bills on time will likely result in",a:"late fees and interest charges.",w:["no penalties or consequences.","an increase in credit score.","being fired from your job."],p:1,h:"Credit card companies charge extra when you pay late. What do they charge?",e:"Paying late brings late fees and interest charges, and it can lower your credit score."},
+{s:"EI",q:"An increase in the amount of income tax people must pay is a change brought about by",a:"government.",w:["individuals.","technology.","society."],p:0,h:"Who sets tax rates?",e:"New or changed laws, taxes and regulations are changes brought about by government."},
+{s:"FI",q:"While reviewing financial information, Troy noted that the company earned $245,956 in January, $248,122 in February, and $252,878 in March. Which of the following most likely summarizes the company's financial situation:",a:"Sales are steadily increasing.",w:["Capital assets are depreciating at a slower rate.","Accounts receivable exceed accounts payable.","Cash flow continues to be tight."],p:1,h:"Look at the three numbers. Which direction are they moving?",e:"Earnings went up each month, which points to steadily increasing sales. The other choices can't be determined from these numbers."},
+{s:"FI",q:"Determining your personal net worth means finding out how much money you would have if you",a:"sold all of your assets and paid off all your debts.",w:["earned twice as much money as you made this year.","paid all of your debts and purchased more assets.","sold all of your assets and took on more debts."],p:2,h:"Net worth = what you own minus what you owe.",e:"Net worth is what you'd have left if you sold everything you own and paid off all your debts."},
+{s:"CO",q:"What is an important consideration when giving employees verbal directions for completing a task?",a:"Employees process information differently.",w:["It is unnecessary to use demonstrations to support verbal content.","Employees usually ask questions when they are confused.","It is best to present information in reverse order."],p:2,h:"Think about listeners, visual learners and hands-on learners.",e:"People learn in different ways (hearing, seeing, doing), so adjust your directions. Don't assume confused employees will ask questions."},
+{s:"NF",q:"Failing to manage information properly is most likely to cause a business to",a:"be unprepared for a disaster.",w:["declare corporate bankruptcy.","save money on technology costs.","be shut down by the government."],p:0,h:"If records aren't organized and backed up, what happens when a system crashes or a storm hits?",e:"Poor information management leaves a business unprepared for disasters like system failures or earthquakes."},
+{s:"NF",q:"Trayvon wants to change the word “develop” to the word “create” in several places throughout his document. The quickest way to make these changes is by using the __________ function.",a:"find and replace",w:["styles and formatting","cut and paste","header and footer"],p:1,h:"Which function searches for a word and swaps it everywhere in one step?",e:"Find and replace changes every instance of a word in one step. Cut and paste works, but it's much slower."},
+{s:"CR",q:"How do producers benefit from the exchanges that result from marketing?",a:"By gaining repeat business",w:["By increasing charitable contributions","By controlling their costs","By obtaining unlimited resources"],p:0,h:"Marketing helps businesses win and keep what?",e:"Marketing helps producers gain and keep customers, which brings repeat business. Resources are never unlimited."},
+{s:"EI",q:"Because Emma wants to excel in her job, she talks with her manager to get suggestions for ways in which she can improve her efficiency and work quality. Emma is exhibiting an achievement orientation by",a:"soliciting feedback.",w:["being patient.","taking risks.","setting goals."],p:2,h:"What is Emma actually doing when she asks her manager for suggestions?",e:"Asking for suggestions is soliciting feedback, a key habit of achievement-oriented people."},
+{s:"EC",q:"People are free to make major economic decisions in a __________ economic system.",a:"market",w:["traditional","communist command","socialist command"],p:1,h:"In which system does the government have the least control?",e:"A market economy has limited government control and gives people freedom of choice and enterprise."},
+{s:"CO",q:"While attending a staff meeting and listening to a coworker present information on the legal use of copyrighted images, Darrell realizes some of the information may not be accurate. What should he do?",a:"Ask questions to clarify the information",w:["Don't say anything because it would embarrass his coworker","Ask for permission to bring the company's attorney to the meeting","Explain that the information is incorrect"],p:0,h:"What's a polite way to raise a concern, especially if you might be the one who's wrong?",e:"Asking clarifying questions raises the concern politely. Darrell may not know about recent changes in the law himself."},
+{s:"NF",q:"Businesspeople often use the calendar app on their mobile devices to",a:"track their appointments.",w:["send text messages to clients.","check their email.","obtain driving directions."],p:1,h:"What is a calendar for?",e:"Calendar apps schedule and track tasks and appointments. Texting, email and GPS are separate functions."},
+{s:"CR",q:"When dealing with disagreeable customers, a helpful guideline is to __________ the customer.",a:"listen carefully to",w:["agree completely with","press for a decision from","postpone helping"],p:1,h:"What helps calm most upset people down?",e:"Listening carefully, while staying calm and respectful, helps calm difficult customers. You don't have to agree with everything."},
+{s:"OP",q:"Which of the following is an aspect of any team project that you should monitor during the course of the project:",a:"Team members' performance",w:["The planning process","Team members' friendships","Emails"],p:3,h:"People are a project's key resource. What about them affects the project's success?",e:"Project leaders should check on team members' performance. Planning happens before the project starts."},
+{s:"EI",q:"A patron asks the server, “Which special do you recommend?” The server has a chance to demonstrate enthusiasm toward",a:"the product.",w:["their duties.","the patron.","their goals."],p:0,h:"The patron is asking about the specials. What are the specials?",e:"Recommending a special lets the server show enthusiasm for the product being sold."},
+{s:"PD",q:"It is important for employees to follow the rules of conduct established by management to",a:"maintain a consistent and fair work environment.",w:["reduce the need for professional development.","prevent workplace conflict.","ensure that everyone is compensated the same way."],p:0,h:"Rules apply to everyone equally. What does that create?",e:"Rules of conduct keep everyone's behavior consistent, which makes the workplace fair. They don't prevent all conflict or set pay."},
+{s:"FI",q:"While George is unable to work because of a back injury, he receives a check every week for 60% of his usual salary. George's check is a benefit of his __________ insurance.",a:"disability",w:["bodily injury","cash-value","liability"],p:0,h:"Which insurance replaces part of your income when you can't work?",e:"Disability insurance, also called loss-of-income insurance, pays part of your wages when you can't work."},
+{s:"FI",q:"Aisha wants to buy new ovens for her bakery. They'll be expensive, but she has some money saved up that she can use for the purchase. Aisha plans to finance her new equipment using",a:"equity.",w:["dividends.","accounts receivable.","debt."],p:1,h:"She's using money she already has, not borrowing.",e:"Paying with money you already have is financing with equity. Debt would mean taking out a loan."},
+{s:"PD",q:"Orderly and systematic behavior is usually logical and directed toward certain",a:"goals.",w:["rules.","barriers.","people."],p:2,h:"Organized, systematic people are working toward something.",e:"Orderly, logical behavior is aimed at reaching personal and career goals."},
+{s:"FI",q:"Which of the following is a true statement about saving and investing:",a:"A key factor to long-term financial well-being is to start saving and investing early on.",w:["The need to save and invest is unrelated to the impact of inflation.","You typically earn more interest on savings accounts than long-term investments.","Your spending habits have a minimal impact on the amount of money that you save."],p:0,h:"Think about compound interest. What helps your money grow the most over time?",e:"Starting early gives compounding more time to work. Investments usually earn more than savings accounts, and spending habits matter a lot."},
+{s:"EC",q:"Typically, as price increases, supply goes __________ and demand goes __________.",a:"up; down",w:["down; up","up; up","down; down"],p:0,h:"At higher prices, sellers want to sell more. Do buyers want to buy more or less?",e:"Higher prices make sellers offer more (supply up) and buyers purchase less (demand down)."},
+{s:"FI",q:"Rahul and Samantha worked with their attorney to create a will just after they got married. Now, two years later, they have a new baby daughter. Which of the following will need to be added to their will:",a:"A guardian",w:["A power of attorney","A probate court judge","An executor"],p:0,h:"What changed is that they have a child. Who would care for her if something happened to both parents?",e:"Parents of children under 18 should name a guardian. Their existing will already names an executor."},
+{s:"EC",q:"Which of the following is affected by consumers' decisions to buy or not to buy:",a:"Health of economy",w:["State of democracy","Level of government","Condition of society"],p:3,h:"When people stop buying, businesses lay off workers. What does that affect?",e:"Consumer buying decisions drive the health of the economy: buying helps it grow, not buying leads to job losses."},
+{s:"OP",q:"Managers often ask their employees to help orient new workers. One advantage to involving veteran staff members in the orientation process is that",a:"new hires often have questions that they feel uncomfortable asking their managers.",w:["veteran staff members are more knowledgeable about compensation than their managers.","veteran staff members are more likely to require new hires to develop performance goals.","managers don't have to meet with new hires if veteran staff members orient them."],p:3,h:"Think about how a new employee feels asking the boss simple questions like where to eat lunch.",e:"New hires feel more comfortable asking coworkers simple questions they'd be embarrassed to ask a manager."},
+{s:"NF",q:"During taste tests, consumers preferred flavored, naturally sweetened water over the taste of flavored, artificially sweetened water. However, sales data show that consumers predominately purchase flavored water that is artificially sweetened. What can a company correctly conclude from the taste test results and the sales data?",a:"Consumers prefer the taste of flavored, naturally sweetened water.",w:["Consumers purchase artificially sweetened water to avoid excess calories.","Consumers actually prefer the taste of flavored, artificially sweetened water.","Consumers don't like to drink flavored, sweetened water."],p:1,h:"What did the taste test actually measure? Sales can be affected by price and availability.",e:"The taste test shows people prefer the taste of naturally sweetened water. Sales data can't tell you about taste or why people buy."},
+{s:"CO",q:"Which of the following is a disadvantage of solving problems in a group:",a:"Conformity",w:["Reduced bias","Increased risk taking","Greater output"],p:2,h:"Three of these are benefits of groups. Which one means people just go along with everyone else?",e:"Conformity means people may hold back different ideas to agree with the group. The other choices are advantages."},
+{s:"PD",q:"Which of the following would be considered a short-term objective:",a:"Finishing a six-week computer-software course",w:["Becoming fluent in a foreign language","Paying off a twenty-five year mortgage","Becoming president of a large corporation"],p:1,h:"A short-term goal takes less than a year.",e:"A six-week course takes well under a year. The others take many years."},
+{s:"OP",q:"Because Kevin worked late Tuesday evening to complete a report, he was the last employee to leave the building. What procedure does Kevin need to perform to protect the building from unlawful entry?",a:"Set the security alarm",w:["Lock the filing cabinet drawers","Turn off the lights","Log off the computer"],p:2,h:"Which action protects the whole building from a break-in?",e:"Setting the security alarm (and locking the doors) are the key closing steps to protect against break-ins."},
+{s:"EI",q:"Troy just accepted a job transfer. As a result, he'll be starting a new job soon in another state. What type of situation requiring adaptability is he facing?",a:"Unfamiliar conditions",w:["Resource issue","Personal interaction","Emergency"],p:0,h:"New job, new state. How will everything feel at first?",e:"Even a planned move to a new job and state means adapting to unfamiliar conditions."},
+{s:"CO",q:"Which of the following is a formatting characteristic of a full-block business letter:",a:"No paragraph indents",w:["Double-spacing within the paragraph","Indented first paragraph","Paragraphs using right justification"],p:2,h:"In full-block format, everything lines up on the left margin.",e:"Full-block letters align everything at the left margin with no paragraph indents and single spacing within paragraphs."},
+{s:"NF",q:"Aidan is conducting online research for a marketing project at work. What web-based tool will help Aidan save and organize the websites that contain the relevant information he needs for his final report?",a:"Browser bookmarking applications",w:["Notebook with color-coded dividers","Personal intranet connection","Word-processing memo template"],p:1,h:"Which choice is a web tool built into browsers for saving sites?",e:"Browser bookmarks save website addresses and organize them in folders. A paper notebook isn't a web-based tool."},
+{s:"FI",q:"A distinguishing characteristic of credit unions is that they",a:"operate as cooperative financial institutions.",w:["offer only credit card services.","are unions for people in the banking industry.","provide more services than banks."],p:1,h:"Who owns a credit union?",e:"Credit unions are nonprofit cooperatives owned by their members."},
+{s:"EC",q:"What kind of utility is being created when a producer makes clothing from fabric?",a:"Form",w:["Time","Possession","Place"],p:0,h:"Fabric is turned into clothing. What about it changed?",e:"Form utility is created by changing a product's form or shape to make it more useful."},
+{s:"OP",q:"Certain health and safety regulations require many types of businesses to",a:"routinely inspect equipment.",w:["install security cameras.","purchase new machinery.","offer exercise programs."],p:2,h:"Which choice is about keeping machines safe to use?",e:"Safety regulations require many businesses to inspect equipment regularly to make sure it's safe."},
+{s:"NF",q:"When creating web pages, a business should be sure to include a __________ the home page.",a:"link to",w:["summary of","reason for","picture on"],p:2,h:"On every page of a website, how do visitors get back to the main page?",e:"Each page should have a link to the home page so visitors can easily get back."},
+{s:"OP",q:"A business can protect its confidential computer information from unauthorized users by",a:"encrypting computer files.",w:["classifying business data.","conducting annual virus scans.","developing internet message boards."],p:1,h:"Which choice turns information into a secret code?",e:"Encryption scrambles files into code so only authorized people can read them. Virus scans should be ongoing, not yearly."},
+{s:"OP",q:"If you exceeded your project budget, you should",a:"determine why and whether or not it was worth it.",w:["find a way to increase revenue.","charge team members for their expenses.","start the project all over again."],p:3,h:"The project is done. What's the point of evaluating what happened?",e:"When evaluating a project, figure out why it went over budget and whether the extra cost was worth it."},
+{s:"EI",q:"Which of the following is a way to show others that you're dependable:",a:"Do what you say you'll do.",w:["Relate to the feelings of others.","Speak up about your feelings.","Blame others for your mistakes."],p:3,h:"Dependable means people can count on you to ___.",e:"Being dependable means following through on what you say and owning your actions."},
+{s:"EI",q:"When something goes wrong, responsible people",a:"take the blame for their own decisions and actions.",w:["blame other people.","downplay it so no one will notice.","hope for the best."],p:3,h:"Responsible people are accountable. What does that look like when something goes wrong?",e:"Responsible people admit their part and accept accountability for their decisions and actions."},
+{s:"CO",q:"Which of the following is a positive nonverbal cue:",a:"Nodding your head",w:["Limiting eye contact","Slouching in a chair","Crossing your arms"],p:2,h:"Which body language shows you're listening and agree?",e:"Nodding is a positive cue. Limited eye contact, slouching and crossed arms send negative signals."},
+{s:"EI",q:"Avery and Jim were standing in line to be seated at a local restaurant when another couple cut in line in front of them. Avery let the hostess know that the other couple had cut in the line ahead of her and Jim. Avery was demonstrating which kind of behavior?",a:"Assertive",w:["Responsible","Aggressive","Passive"],p:0,h:"Avery stood up for her rights calmly, without attacking anyone.",e:"Assertive behavior respects your rights and others' rights. Aggressive would ignore others' rights; passive would say nothing."},
+{s:"PD",q:"Manuel is preparing his job resume, but he has never held a paying job. He has only worked for his father and done some volunteer work in the community. What should Manuel do about the work experience section of his job resume?",a:"He should list his family job and volunteer work.",w:["He should describe the kind of job he'd like to have.","He should explain that he hasn't had a real job.","He should not include a work-experience section."],p:1,h:"Unpaid work still shows responsibility. Should he leave it out?",e:"Family work and volunteering show he can handle responsibility, which is better than leaving the section out."},
+{s:"OP",q:"A business converts inputs into outputs through its __________ activities.",a:"production",w:["management","marketing","accounting"],p:2,h:"Turning raw materials into finished goods is called ___.",e:"Production turns inputs (materials, labor, equipment) into goods and services."},
+{s:"EI",q:"People who get a lot done and do it well are considered to be",a:"high achievers.",w:["inefficient.","unrealistic.","low producers."],p:1,h:"Gets a lot done AND does it well. Only one choice is positive.",e:"High achievers are efficient, realistic about their skills, and confident, so they accomplish a lot."},
+{s:"CR",q:"To handle customer inquiries about the location of goods throughout the business, the salesperson should know the location of all",a:"departments.",w:["colors.","offices.","sizes."],p:1,h:"Think about the whole store, not just one section.",e:"Knowing where each department is helps salespeople direct customers quickly. Sizes and colors are organized within departments."},
+{s:"CR",q:"Businesses that interpret their policies to customers in an effective manner are better able to",a:"build a clientele.",w:["eliminate questions.","understand customers.","control expenses."],p:3,h:"Explaining policies well leads to satisfied customers. What do satisfied customers do?",e:"Clear policies create satisfied, loyal customers who return and tell others, building a clientele."},
+{s:"EI",q:"One way to show empathy toward another person is to",a:"share your own experiences.",w:["resist involvement.","be frank at all times.","keep your distance."],p:1,h:"Empathy means showing you understand how someone feels. How could you show that?",e:"Sharing a similar experience shows you truly understand how the other person feels."},
+{s:"EC",q:"Nashville has experienced several weeks of extremely hot and humid weather. The market for air conditioners in Nashville is likely to be a __________ market.",a:"seller's",w:["regulated","monopolistic","buyer's"],p:0,h:"Everyone wants air conditioners and they're in short supply. Who has the advantage?",e:"A seller's market happens when demand is high and supply is low."},
+{s:"CO",q:"When posting on your company's social media page, it is important to",a:"ensure your message aligns with company values.",w:["say whatever is on your mind at the current moment.","make aggressive attacks on your competitors' products.","avoid posting any content that is new or interesting."],p:1,h:"You're speaking for the company. What should guide your posts?",e:"Company posts should match company values; posts that conflict can cause backlash or legal trouble."},
+{s:"CO",q:"Rosa is writing a business letter to Alex Smith, whom she has never met. Which of the following salutations should Rosa use:",a:"Dear Alex Smith",w:["To Whom It May Concern","Dear Alex","Good morning, Mr. Smith"],p:3,h:"Rosa knows the name but not whether Alex is a man or woman, and a business letter should be formal.",e:"Use the full name when you don't know the person's gender. “Dear Alex” is too casual, and “To Whom It May Concern” should be avoided."},
+{s:"CR",q:"A company that wants to present an image of professionalism can help reinforce the image by requiring employees to",a:"dress and act professionally.",w:["be friendly and helpful.","park in designated areas.","maintain accurate timesheets."],p:3,h:"Which choice matches the word “professionalism” most directly and is something customers see?",e:"Employees who dress and act professionally directly reinforce a professional company image."},
+{s:"EI",q:"Why should a business inform employees that their email will be monitored?",a:"To respect their privacy",w:["To control operating costs","To communicate policies","To reduce its liability"],p:0,h:"Employees have a right to know who might read their messages. What does telling them protect?",e:"Telling employees their email is monitored respects their privacy and lets them decide what to send."},
+{s:"CR",q:"The Walt Disney Company pledges to provide “quality entertainment for the whole family.” This is an example of a company's",a:"brand promise.",w:["ad campaign.","brand strategy.","touch point."],p:3,h:"Notice the word “pledges.”",e:"A brand promise is a company's commitment to consistently meet customers' expectations."},
+{s:"EI",q:"Building relationships based on respect and trust at work is a good way to overcome problems involving",a:"office politics.",w:["issues at home.","company image.","financial anxiety."],p:1,h:"Which problem happens between people at work?",e:"Relationships built on respect and trust help avoid problems from negative office politics and turf wars."},
+{s:"FI",q:"What type of accounting would most likely be used by a small-business owner who does not offer credit?",a:"Cash method",w:["Accrual method","COD method","Check method"],p:1,h:"No credit means money changes hands right away. Two choices are payment methods, not accounting methods.",e:"The cash method records income and expenses when money actually changes hands, which suits businesses that don't offer credit."},
+{s:"CO",q:"Trina is preparing a report for her boss on the importance of diversity in the workplace. Which of the following sources would be the best for her to use:",a:"Academic journal article",w:["A college student's thesis paper","Wikipedia article","A blog post on LinkedIn"],p:0,h:"Which source is written by experts and checked before it's published?",e:"Academic journal articles are written by experts and are reliable. Anyone can edit Wikipedia, and blogs are opinions."},
+{s:"CO",q:"During a weekly team meeting at work, team members share updates with each other about the status of their project activities for the week. What style of communication does this situation exemplify?",a:"Formal, horizontal",w:["Informal, vertical","Formal, upward","Informal, downward"],p:2,h:"A scheduled weekly meeting among teammates. Planned or unplanned? Up and down, or side to side?",e:"Scheduled meetings are formal, and communication among peers is horizontal."},
+{s:"EI",q:"Ms. Richard is a supervisor who practices a democratic style of leadership. Which of the following would she be most likely to do when managing her employees:",a:"Talk over possible solutions to work-related problems with employees",w:["Permit employees to function independently","Seldom ask employees for their ideas","Handle all major work-related problems and decision making"],p:3,h:"In a democracy, everyone gets a voice.",e:"Democratic leaders involve employees in decisions. Deciding everything alone is authoritarian; total independence is laissez-faire."},
+{s:"FI",q:"One way to protect yourself against identity theft is to",a:"limit the number of credit cards you have.",w:["give out your bank account number by phone.","carry your passport and birth certificate with you.","open every email you have been sent."],p:0,h:"Three of these make theft easier. Which one makes suspicious activity easier to spot?",e:"Fewer credit cards means fewer accounts to watch, so suspicious charges are easier to spot."},
+{s:"OP",q:"Special mirrors, electronic sensors, closed-circuit television, and security personnel are methods used by businesses to prevent",a:"employee and customer theft.",w:["hostile takeovers.","credit card fraud.","personal-check fraud."],p:2,h:"Mirrors and cameras watch people in the store. What are they watching for?",e:"Mirrors, sensors, cameras and security staff help prevent theft by employees and customers."},
+{s:"PD",q:"Which of the following should you do when preparing your cover letter:",a:"Mention any mutual contacts you have.",w:["Repeat everything that is on your resume.","Proofread quickly so you can send the letter sooner.","Write a letter that is at least one page long."],p:1,h:"What's a great way to catch a reader's attention? Think about people you both know.",e:"Naming someone you both know grabs attention. Keep it to a page or less, don't repeat your resume, and proofread carefully."},
+{s:"EI",q:"Ed forgot to take an important piece of mail to the post office. Which of the following is an appropriate response for Ed to make when his supervisor criticizes him:",a:"“I'm sorry; I don't know how I overlooked it.”",w:["“I'm sorry, but someone should have told me.”","“I thought I picked up all the mail.”","“I picked up all of the mail that I saw.”"],p:0,h:"Three of these are excuses. Which one accepts responsibility?",e:"Admitting the mistake without excuses earns respect and helps you learn from criticism."},
+{s:"EI",q:"When a leader keeps trying in spite of setbacks, they are demonstrating which of the following characteristics of emotional intelligence:",a:"Perseverance",w:["Confidence","Positive working relationships","Proactive behavior"],p:3,h:"Which word means sticking with it even when things go wrong?",e:"Perseverance means continuing to try despite setbacks and obstacles."},
+{s:"EC",q:"Joan has been manager for Lydia's Dress Shop for five years, but she wants to be her own boss. Joan has experience, cash, and a strong desire for independence. Which type of business ownership is most appropriate for Joan?",a:"Sole proprietorship",w:["Partnership","Franchise","Corporation"],p:1,h:"She wants to be her OWN boss and own the business by herself.",e:"A sole proprietorship is owned by one person, a good fit for someone experienced who wants independence."},
+{s:"CO",q:"Stephanie is leading a team project and needs to submit a progress report to her supervisor, who wants to see what actions the team has taken over the past couple weeks. What organizational method would make most sense for Stephanie’s report?",a:"Chronological order",w:["Compare and contrast","Most important to least important","Inductive order"],p:0,h:"The supervisor wants to see what happened over time. How do you organize events by time?",e:"Chronological order lists events in the order they happened, which fits a progress report."},
+{s:"FI",q:"Quinn is responsible for maintenance and repair costs for her residence, and she has less mobility. These factors are",a:"disadvantages of homeownership.",w:["disadvantages of renting.","advantages of homeownership.","advantages of renting."],p:0,h:"Who pays for repairs, an owner or a renter? And are repair costs and less mobility good or bad?",e:"Paying for repairs and being less free to move are disadvantages of owning a home."},
+{s:"PD",q:"When filling out a job application form, you are asked to identify the job for which you are applying. What response should you write on the application form?",a:"Job name",w:["Open","Unknown","Anything"],p:1,h:"Employers want to see that you know exactly what you're applying for.",e:"Write the specific job name. “Open,” “Unknown” or “Anything” makes you seem unsure."},
+{s:"NF",q:"Which of the following is the most effective way to use text in a PowerPoint presentation:",a:"Use bullet points organized by topic.",w:["Include full paragraphs to provide context.","Use a rainbow of colors as well as text.","Include every word you plan to say."],p:1,h:"Slides should support the speaker, not replace them. What keeps text short and clear?",e:"Bullet points organized by topic highlight key ideas. Paragraphs and full scripts overwhelm the audience."}
+];
+
+/* ===== APP ===== */
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+const PRAISE = ["Nice work!","Spot on!","Correct!","Great job!","You got it!","Exactly right!","Well done!","Nailed it!"];
+const RETRY_PRAISE = ["Got it now!","There you go!","That's it!","Now you've got it!"];
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let queue=[], pos=0, missedThisTry=false, answered=false, results=[], current=[];
+
+function buildStart(){
+  const counts={};
+  QUESTIONS.forEach(q=>counts[q.s]=(counts[q.s]||0)+1);
+  $("units").innerHTML = Object.keys(UNITS).map(k=>
+    `<label><input type="checkbox" value="${k}" checked> ${UNITS[k]} <span class="ct">${counts[k]||0}</span></label>`).join("");
+  $("units").addEventListener("change",updateCount);
+  updateCount();
+}
+function selectedUnits(){return [...document.querySelectorAll("#units input:checked")].map(i=>i.value);}
+function updateCount(){
+  const u=selectedUnits();
+  const n=QUESTIONS.filter(q=>u.includes(q.s)).length;
+  $("count").textContent = n+" question"+(n===1?"":"s")+" selected";
+  $("startBtn").disabled = n===0;
+}
+$("allBtn").onclick=()=>{document.querySelectorAll("#units input").forEach(i=>i.checked=true);updateCount();};
+$("noneBtn").onclick=()=>{document.querySelectorAll("#units input").forEach(i=>i.checked=false);updateCount();};
+
+function show(id){["start","quiz","results"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+
+function startQuiz(indices){
+  queue=shuffle(indices); pos=0; results=[];
+  show("quiz"); render();
+}
+$("startBtn").onclick=()=>{
+  const u=selectedUnits();
+  startQuiz(QUESTIONS.map((q,i)=>i).filter(i=>u.includes(QUESTIONS[i].s)));
+};
+
+function render(){
+  const idx=queue[pos], Q=QUESTIONS[idx];
+  missedThisTry=false; answered=false;
+  $("pText").textContent=`Question ${pos+1} of ${queue.length}`;
+  const right=results.filter(r=>r.first).length;
+  $("sText").textContent=`First-try score: ${right}/${results.length}`;
+  $("pBar").style.width=(pos/queue.length*100)+"%";
+  $("qTag").textContent=`Exam #${idx+1} · ${UNITS[Q.s]}`;
+  $("qText").textContent=Q.q;
+  let opts=Q.w.map(t=>({text:t,correct:false}));
+  opts.splice(Q.p,0,{text:Q.a,correct:true});
+  if($("shuffleAns").checked) opts=shuffle(opts);
+  current=opts;
+  $("choices").innerHTML="";
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="choice";
+    b.innerHTML=`<span class="k">${LETTERS[i]}</span><span></span>`;
+    b.lastChild.textContent=o.text;
+    b.onclick=()=>choose(i,b);
+    $("choices").appendChild(b);
+  });
+  $("fb").className="fb"; $("fb").innerHTML="";
+  $("nextBtn").classList.add("hidden");
+}
+
+function choose(i,btn){
+  if(answered||btn.disabled) return;
+  const Q=QUESTIONS[queue[pos]], o=current[i];
+  if(o.correct){
+    answered=true;
+    btn.classList.add("right");
+    document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+    results.push({idx:queue[pos],first:!missedThisTry});
+    $("fb").className="fb good";
+    $("fb").innerHTML=`<strong></strong><span></span>`;
+    $("fb").querySelector("strong").textContent=missedThisTry?pick(RETRY_PRAISE):pick(PRAISE);
+    $("fb").querySelector("span").textContent=Q.e;
+    $("nextBtn").textContent = pos===queue.length-1 ? "See results →" : "Next →";
+    $("nextBtn").classList.remove("hidden");
+    $("nextBtn").focus();
+  } else {
+    missedThisTry=true;
+    btn.classList.add("wrong"); btn.disabled=true;
+    $("fb").className="fb bad";
+    $("fb").innerHTML=`<strong>Not quite. Try again!</strong><span></span>`;
+    $("fb").querySelector("span").textContent="Hint: "+Q.h;
+  }
+}
+
+function next(){
+  if(!answered) return;
+  pos++;
+  if(pos>=queue.length) showResults(); else render();
+}
+$("nextBtn").onclick=next;
+$("endBtn").onclick=showResults;
+
+function showResults(){
+  show("results");
+  const total=results.length, right=results.filter(r=>r.first).length;
+  const pct= total? Math.round(right/total*100):0;
+  $("rScore").textContent = total ? `${right} / ${total} · ${pct}%` : "No questions answered";
+  $("rVerdict").textContent = !total ? "Answer at least one question to see a score." :
+    pct>=90 ? "Outstanding! You're ready for this test." :
+    pct>=80 ? "Great job! Just a few to polish up." :
+    pct>=70 ? "Good work. Review the missed questions and try them again." :
+    pct>=50 ? "You're getting there. Practice the missed ones to lock them in." :
+              "Keep going! Practice the missed questions and you'll improve fast.";
+  const per={};
+  results.forEach(r=>{const s=QUESTIONS[r.idx].s;per[s]=per[s]||{r:0,t:0};per[s].t++;if(r.first)per[s].r++;});
+  $("rUnits").innerHTML = "<tr><th>Topic</th><th class='n'>First try</th></tr>" +
+    Object.keys(UNITS).filter(k=>per[k]).map(k=>`<tr><td>${UNITS[k]}</td><td class="n">${per[k].r}/${per[k].t} (${Math.round(per[k].r/per[k].t*100)}%)</td></tr>`).join("");
+  const missed=results.filter(r=>!r.first).map(r=>r.idx);
+  $("rMissed").innerHTML="";
+  missed.sort((a,b)=>a-b).forEach(i=>{
+    const li=document.createElement("li");
+    li.innerHTML=`<div class="mq"></div><div class="ans"></div>`;
+    li.querySelector(".mq").textContent=`(Exam #${i+1}) ${QUESTIONS[i].q}`;
+    li.querySelector(".ans").textContent="Answer: "+QUESTIONS[i].a;
+    $("rMissed").appendChild(li);
+  });
+  $("rMissedWrap").classList.toggle("hidden",missed.length===0);
+  $("retryMissed").classList.toggle("hidden",missed.length===0);
+  $("retryMissed").onclick=()=>startQuiz(missed);
+}
+$("restart").onclick=()=>show("start");
+
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden")) return;
+  const k=e.key.toUpperCase();
+  let i=LETTERS.indexOf(k); if(i<0 && "1234".includes(k) && k.length===1) i=+k-1;
+  if(i>=0 && i<current.length && !answered){const b=$("choices").children[i]; if(b&&!b.disabled) choose(i,b);}
+  else if(e.key==="Enter" && answered){e.preventDefault();next();}
+});
+
+buildStart();
+</script>
+</body>
+</html>
